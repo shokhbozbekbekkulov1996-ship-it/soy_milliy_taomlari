@@ -259,9 +259,9 @@
                                 src="https://images.unsplash.com/photo-1633321702518-7feccafb94d5?auto=format&fit=crop&w=900&q=80" 
                                 alt="Issiq Andijoncha Devzira Osh" 
                                 onerror="this.src='https://placehold.co/800x650/0F3D3E/C59B27?text=Soy+Milliy+Taomlar'"
-                                class="w-full h-72 sm:h-80 object-cover"
+                                class="w-full h-44 sm:h-72 object-cover"
                             >
-                            <div class="p-6 bg-gradient-to-t from-brand-emeraldDark via-brand-emeraldDark/95 to-brand-emeraldDark/85 space-y-4">
+                            <div class="p-4 sm:p-6 bg-gradient-to-t from-brand-emeraldDark via-brand-emeraldDark/95 to-brand-emeraldDark/85 space-y-3 sm:space-y-4">
                                 <div class="flex items-start justify-between gap-3">
                                     <div>
                                         <span class="text-xs uppercase tracking-wider text-brand-gold font-bold" data-i18n="featured_tag">Oshpaz tavsiyasi • Issiq holda</span>
@@ -424,12 +424,12 @@
             </div>
         </div>
 
-        <div id="category-tabs" class="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center gap-2 sm:gap-3 mb-8 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div id="category-tabs" class="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center gap-2 sm:gap-3 mb-6 sm:mb-8 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
             <!-- JS orqali chiziladi -->
         </div>
 
-        <!-- Taomlar ro'yxati (Grid) -->
-        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Taomlar ro'yxati (Mobil ekranda 2 ustunli ixcham grid - bir ekranda 6-8 taom ko'rinadi) -->
+        <div id="menu-grid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5 lg:gap-6">
             <!-- JS orqali chiziladi -->
         </div>
     </section>
@@ -1460,35 +1460,35 @@
                 const name = currentLang === 'uz' ? item.uzName : item.ruName;
                 const desc = currentLang === 'uz' ? item.uzDesc : item.ruDesc;
                 return `
-                    <div class="group bg-white rounded-3xl overflow-hidden border border-brand-gold/25 shadow-xs hover:shadow-xl transition duration-300 flex flex-col justify-between">
+                    <div class="group bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-brand-gold/25 shadow-xs hover:shadow-xl transition duration-300 flex flex-col justify-between">
                         <div>
-                            <div class="relative h-56 overflow-hidden bg-brand-sand">
+                            <div class="relative h-24 sm:h-44 overflow-hidden bg-brand-sand">
                                 <img 
                                     src="${item.image}" 
                                     alt="${name}" 
                                     onerror="this.src='https://placehold.co/600x400/0F3D3E/FDFBF7?text=${encodeURIComponent(name)}'"
                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                                 >
-                                <div class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-xl bg-brand-emeraldDark/95 text-brand-goldLight font-extrabold text-sm backdrop-blur-xs shadow border border-brand-gold/30">
-                                    ${formatPrice(item.price)} ${t.currency}
+                                <div class="absolute bottom-1.5 right-1.5 sm:bottom-3 sm:right-3 px-2 py-0.5 sm:px-3 sm:py-1 rounded-lg sm:rounded-xl bg-brand-emeraldDark/95 text-brand-goldLight font-extrabold text-[11px] sm:text-sm backdrop-blur-xs shadow border border-brand-gold/30">
+                                    ${formatPrice(item.price)} <span class="text-[9px] sm:text-xs font-semibold">${t.currency}</span>
                                 </div>
                             </div>
-                            <div class="p-6">
-                                <h3 class="font-serif text-2xl font-bold text-brand-emerald group-hover:text-brand-goldBright transition">
+                            <div class="p-2.5 sm:p-5">
+                                <h3 class="font-serif text-sm sm:text-xl font-bold text-brand-emerald group-hover:text-brand-goldBright transition leading-snug line-clamp-2">
                                     ${name}
                                 </h3>
-                                <p class="text-sm text-brand-charcoal/75 mt-2 leading-relaxed">
+                                <p class="hidden sm:line-clamp-2 text-xs sm:text-sm text-brand-charcoal/75 mt-1.5 leading-relaxed">
                                     ${desc}
                                 </p>
                             </div>
                         </div>
-                        <div class="px-6 pb-6 pt-2">
+                        <div class="px-2.5 pb-2.5 sm:px-5 sm:pb-5 pt-0.5">
                             <button 
                                 onclick="addToCart(${item.id})"
-                                class="w-full py-3 px-4 rounded-xl bg-brand-sand hover:bg-brand-emerald text-brand-emerald hover:text-white font-bold text-sm border border-brand-gold/25 transition flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                                class="w-full py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-xl bg-brand-sand hover:bg-brand-emerald text-brand-emerald hover:text-white font-bold text-[11px] sm:text-sm border border-brand-gold/25 transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                             >
-                                <i class="fa-solid fa-plus"></i>
-                                <span>${t.add_to_cart}</span>
+                                <i class="fa-solid fa-plus text-[10px] sm:text-xs"></i>
+                                <span class="truncate">${t.add_to_cart}</span>
                             </button>
                         </div>
                     </div>
