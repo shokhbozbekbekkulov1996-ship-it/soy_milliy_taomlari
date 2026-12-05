@@ -61,6 +61,18 @@
         .instagram-gradient {
             background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
         }
+        /* Mobil kategoriyalar uchun gorizontal skrollbarni yashirish */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Mobil telefon pastki xavfsiz maydoni (iOS/Android) */
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 0.5rem);
+        }
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -73,7 +85,7 @@
         }
     </style>
 </head>
-<body class="bg-brand-ivory text-brand-charcoal font-sans antialiased selection:bg-brand-emerald selection:text-brand-goldLight">
+<body class="bg-brand-ivory text-brand-charcoal font-sans antialiased selection:bg-brand-emerald selection:text-brand-goldLight pb-20 md:pb-0">
 
     <!-- Yuqori milliy dekorativ tasma -->
     <div class="uzbek-ribbon w-full"></div>
@@ -412,7 +424,7 @@
             </div>
         </div>
 
-        <div id="category-tabs" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+        <div id="category-tabs" class="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center gap-2 sm:gap-3 mb-8 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
             <!-- JS orqali chiziladi -->
         </div>
 
@@ -701,6 +713,31 @@
         </div>
     </footer>
 
+    <!-- Mobil Ilova Uslubidagi Pastki Navigatsiya Paneli (Mobile Bottom App Bar) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-brand-emeraldDark/95 backdrop-blur-md border-t border-brand-gold/35 text-brand-ivory shadow-[0_-6px_24px_rgba(0,0,0,0.28)] pb-safe">
+        <div class="grid grid-cols-4 h-16 items-center">
+            <a href="#menu" class="flex flex-col items-center justify-center gap-1 py-1.5 text-brand-ivory/85 active:text-brand-gold transition">
+                <i class="fa-solid fa-utensils text-base text-brand-gold"></i>
+                <span class="text-[11px] font-bold" data-i18n="mob_nav_menu">Taomnoma</span>
+            </a>
+            <button onclick="openDeliveryCart()" class="flex flex-col items-center justify-center gap-1 py-1.5 text-brand-ivory/85 active:text-brand-gold transition cursor-pointer">
+                <i class="fa-solid fa-motorcycle text-base text-brand-gold"></i>
+                <span class="text-[11px] font-bold" data-i18n="mob_nav_delivery">Dostavka</span>
+            </button>
+            <a href="tel:+998889715555" class="flex flex-col items-center justify-center gap-1 py-1.5 text-brand-ivory/85 active:text-brand-gold transition">
+                <i class="fa-solid fa-phone-volume text-base text-emerald-400"></i>
+                <span class="text-[11px] font-bold" data-i18n="mob_nav_call">Qo‘ng‘iroq</span>
+            </a>
+            <button onclick="toggleCart()" class="relative flex flex-col items-center justify-center gap-1 py-1.5 text-brand-goldLight active:text-white transition cursor-pointer">
+                <div class="relative">
+                    <i class="fa-solid fa-bag-shopping text-base text-brand-gold"></i>
+                    <span id="mobile-bottom-badge" class="absolute -top-2 -right-3 bg-brand-terracotta text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center border border-brand-emeraldDark">0</span>
+                </div>
+                <span class="text-[11px] font-extrabold" data-i18n="cart_btn">Savat</span>
+            </button>
+        </div>
+    </nav>
+
     <!-- Savatcha va Buyurtma berish oynasi (Slide-over Drawer) -->
     <div id="cart-modal" class="fixed inset-0 z-50 hidden">
         <div onclick="toggleCart()" class="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity"></div>
@@ -870,7 +907,7 @@
     </div>
 
     <!-- Xabarnoma (Toast) -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-brand-emeraldDark text-white px-5 py-3 rounded-2xl shadow-xl border border-brand-gold/50 text-sm font-medium flex items-center gap-2.5">
+    <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-brand-emeraldDark text-white px-5 py-3 rounded-2xl shadow-xl border border-brand-gold/50 text-sm font-medium flex items-center gap-2.5 whitespace-nowrap">
         <i class="fa-solid fa-circle-check text-brand-gold"></i>
         <span id="toast-message">Savatga qo‘shildi</span>
     </div>
@@ -886,6 +923,9 @@
                 nav_about: "Biz haqimizda",
                 nav_book: "Joy band qilish",
                 nav_contact: "Manzil",
+                mob_nav_menu: "Menyu",
+                mob_nav_delivery: "Dostavka",
+                mob_nav_call: "Qo‘ng‘iroq",
                 cart_btn: "Savat",
                 badge_years: "3 yildan buyon xalq xizmatida",
                 hero_title: "Asaka shahridagi haqiqiy o‘zbekona ta’m",
@@ -991,6 +1031,20 @@
                 fill_address_req: "Iltimos, yetkazib berish manzili yoki mo‘ljalni kiriting!"
             },
             ru: {
+                top_address: "г. Асака, рядом с Площадью Памяти (напротив Хокимията)",
+                top_trust: "3 года на службе у народа",
+                logo_sub: "Национальная кухня",
+                nav_menu: "Меню",
+                nav_about: "О нас",
+                nav_book: "Бронь стола",
+                nav_contact: "Адрес",
+                mob_nav_menu: "Меню",
+                mob_nav_delivery: "Доставка",
+                mob_nav_call: "Позвонить",
+                cart_btn: "Корзина",
+                badge_years: "3 года на службе у народа",
+                hero_title: "Настоящий узбекский вкус в городе Асака",
+                hero_subtitle: "Андижанский плов девзира, сочные шашлыки на углях, горячая самса из тандыра и атмосфера национального гостеприимства. Ждем вас и вашу семью рядом с Площадью Памяти!",
                 hero_cta_menu: "Меню",
                 hero_cta_delivery: "Служба доставки",
                 hero_cta_book: "Бронь стола",
@@ -1358,7 +1412,7 @@
                 return `
                     <button 
                         onclick="selectCategory('${cat.id}')"
-                        class="px-5 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer ${
+                        class="shrink-0 whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition cursor-pointer ${
                             isActive 
                             ? 'bg-brand-emerald text-white shadow-md border border-brand-gold/40' 
                             : 'bg-white text-brand-charcoal hover:bg-brand-sand border border-brand-gold/25'
@@ -1496,6 +1550,7 @@
 
         function renderCart() {
             const badge = document.getElementById('cart-badge');
+            const mobileBottomBadge = document.getElementById('mobile-bottom-badge');
             const container = document.getElementById('cart-items-container');
             const totalEl = document.getElementById('cart-total-price');
             const checkoutWrapper = document.getElementById('checkout-form-wrapper');
@@ -1504,6 +1559,9 @@
 
             const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
             badge.textContent = totalCount;
+            if (mobileBottomBadge) {
+                mobileBottomBadge.textContent = totalCount;
+            }
 
             if (cart.length === 0) {
                 container.innerHTML = `
