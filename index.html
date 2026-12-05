@@ -2,8 +2,19 @@
 <html lang="uz" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Soy Milliy Taomlar — Asaka | 3 yildan buyon xalq xizmatida</title>
+    <!-- PWA Meta Teglar (Android & iOS ilova rejimi) -->
+    <meta name="theme-color" content="#0F3D3E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Soy Taomlar">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Soy Milliy Taomlar">
+    <meta name="description" content="Andijon viloyati, Asaka shahridagi Soy Milliy Taomlar restorani — tezkor yetkazib berish va stol band qilish ilovasi.">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F3D3E'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23C59B27' stroke-width='14'/%3E%3Ctext x='256' y='275' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='185' fill='%23C59B27'%3ESOY%3C/text%3E%3Ctext x='256' y='365' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='44' letter-spacing='6' fill='%23FDFBF7'%3EASAKA%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F3D3E'/%3E%3Ctext x='256' y='310' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='210' fill='%23C59B27'%3ES%3C/text%3E%3C/svg%3E">
+    <link id="pwa-manifest" rel="manifest" href="">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
@@ -167,6 +178,12 @@
                         <i class="fa-solid fa-phone-volume text-brand-goldBright"></i>
                         <span>+998 (88) 971-55-55</span>
                     </a>
+
+                    <!-- PWA Ilovani o'rnatish tugmasi -->
+                    <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-brand-gold/20 hover:bg-brand-gold text-brand-emerald hover:text-brand-emeraldDark font-bold text-xs border border-brand-gold/45 transition cursor-pointer">
+                        <i class="fa-solid fa-mobile-screen-button text-brand-goldBright"></i>
+                        <span class="hidden sm:inline" data-i18n="install_app_btn">Ilova</span>
+                    </button>
 
                     <!-- Savatcha tugmasi -->
                     <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-brand-emerald hover:bg-brand-emeraldDark text-white px-3.5 sm:px-4 py-2.5 rounded-xl font-semibold text-sm shadow-md border border-brand-gold/30 transition active:scale-95 cursor-pointer">
@@ -912,6 +929,49 @@
         <span id="toast-message">Savatga qo‘shildi</span>
     </div>
 
+    <!-- PWA Ilovani Telefonga O'rnatish Oynasi (Android & iOS) -->
+    <div id="pwa-modal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-4">
+        <div onclick="closePwaModal()" class="absolute inset-0 bg-black/65 backdrop-blur-xs"></div>
+        <div class="relative w-full max-w-md rounded-3xl bg-brand-ivory border-2 border-brand-gold/50 shadow-2xl overflow-hidden z-10 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-emerald text-brand-gold flex items-center justify-center font-serif font-extrabold text-xl border border-brand-gold/40 shadow">
+                        SOY
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-extrabold text-brand-emerald" data-i18n="pwa_title">Soy Milliy Taomlar Ilovasi</h3>
+                        <p class="text-xs text-brand-charcoal/70" data-i18n="pwa_sub">Telefon ekraniga 1 bosishda o‘rnating</p>
+                    </div>
+                </div>
+                <button onclick="closePwaModal()" class="w-8 h-8 rounded-xl bg-brand-sand text-brand-charcoal flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="pwa-native-install-box" class="hidden space-y-3">
+                <p class="text-xs text-brand-charcoal/80 leading-relaxed" data-i18n="pwa_native_desc">
+                    Ilova telefon xotirasidan deyarli joy olmaydi, App Store/Google Play kutmasdan darhol o‘rnatiladi va tezkor buyurtma berish imkonini beradi.
+                </p>
+                <button onclick="confirmNativeInstall()" class="w-full py-3.5 rounded-2xl bg-brand-emerald hover:bg-brand-emeraldDark text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-download text-brand-gold"></i>
+                    <span data-i18n="pwa_confirm_btn">Hozir o‘rnatish</span>
+                </button>
+            </div>
+
+            <div id="pwa-manual-guide" class="space-y-3 text-xs text-brand-charcoal/85 bg-brand-sand/80 p-4 rounded-2xl border border-brand-gold/30">
+                <p class="font-bold text-brand-emerald" data-i18n="pwa_guide_head">Telefon ekraniga ilova sifatida qo‘shish:</p>
+                <div class="flex items-start gap-2.5">
+                    <i class="fa-brands fa-apple text-base text-brand-emerald mt-0.5"></i>
+                    <p data-i18n="pwa_ios_step"><strong>iPhone (Safari):</strong> Pastdagi <strong>Ulashish (Share)</strong> tugmasini bosing → <strong>"Ekran 'Domoy'" (Add to Home Screen)</strong> ni tanlang.</p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                    <i class="fa-brands fa-android text-base text-emerald-600 mt-0.5"></i>
+                    <p data-i18n="pwa_android_step"><strong>Android (Chrome):</strong> Yuqori o‘ngdagi <strong>⋮ (3 nuqta)</strong> ni bosing → <strong>"Ilovani o‘rnatish" (Install app)</strong> ni tanlang.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // --- 1. KO'P TILLI LUG'AT (O'zbekcha va Ruscha) ---
         const translations = {
@@ -926,6 +986,14 @@
                 mob_nav_menu: "Menyu",
                 mob_nav_delivery: "Dostavka",
                 mob_nav_call: "Qo‘ng‘iroq",
+                install_app_btn: "Ilova",
+                pwa_title: "Soy Milliy Taomlar Ilovasi",
+                pwa_sub: "Telefon ekraniga 1 bosishda o‘rnating",
+                pwa_native_desc: "Ilova telefon xotirasidan deyarli joy olmaydi, tezkor ochiladi va 1 bosishda buyurtma berish imkonini beradi.",
+                pwa_confirm_btn: "Hozir o‘rnatish",
+                pwa_guide_head: "Telefon ekraniga ilova sifatida qo‘shish:",
+                pwa_ios_step: "iPhone (Safari): Pastdagi Ulashish (Share) tugmasini bosing → «Ekran 'Domoy'» (Add to Home Screen) ni tanlang.",
+                pwa_android_step: "Android (Chrome): Yuqori o‘ngdagi ⋮ (3 nuqta) ni bosing → «Ilovani o‘rnatish» (Install app) ni tanlang.",
                 cart_btn: "Savat",
                 badge_years: "3 yildan buyon xalq xizmatida",
                 hero_title: "Asaka shahridagi haqiqiy o‘zbekona ta’m",
@@ -1041,6 +1109,14 @@
                 mob_nav_menu: "Меню",
                 mob_nav_delivery: "Доставка",
                 mob_nav_call: "Позвонить",
+                install_app_btn: "Приложение",
+                pwa_title: "Приложение Soy Milliy Taomlar",
+                pwa_sub: "Установите на экран телефона в 1 клик",
+                pwa_native_desc: "Приложение почти не занимает память телефона, запускается мгновенно и позволяет оформлять заказ в 1 клик.",
+                pwa_confirm_btn: "Установить сейчас",
+                pwa_guide_head: "Как добавить как приложение на экран:",
+                pwa_ios_step: "iPhone (Safari): Нажмите кнопку «Поделиться» внизу → выберите «На экран «Домой»».",
+                pwa_android_step: "Android (Chrome): Нажмите ⋮ (три точки) вверху → выберите «Установить приложение».",
                 cart_btn: "Корзина",
                 badge_years: "3 года на службе у народа",
                 hero_title: "Настоящий узбекский вкус в городе Асака",
@@ -1762,10 +1838,85 @@ ${lines.join('\n')}
                 dateInput.value = today;
                 dateInput.min = today;
             }
+            initPWA();
             renderCategories();
             renderMenu();
             renderCart();
         });
+
+        // --- 9. PWA (PROGRESSIVE WEB APP) SOZLAMALARI ---
+        let deferredPrompt = null;
+
+        function initPWA() {
+            const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F3D3E'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23C59B27' stroke-width='14'/%3E%3Ctext x='256' y='275' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='185' fill='%23C59B27'%3ESOY%3C/text%3E%3Ctext x='256' y='365' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='44' letter-spacing='6' fill='%23FDFBF7'%3EASAKA%3C/text%3E%3C/svg%3E";
+            const manifestObj = {
+                name: "Soy Milliy Taomlar — Asaka",
+                short_name: "Soy Taomlar",
+                description: "Asaka shahridagi Soy Milliy Taomlar restorani — tezkor yetkazib berish va stol band qilish",
+                start_url: window.location.origin + "/",
+                scope: "/",
+                display: "standalone",
+                orientation: "portrait",
+                background_color: "#0F3D3E",
+                theme_color: "#0F3D3E",
+                icons: [
+                    { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                ]
+            };
+
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestLink = document.getElementById('pwa-manifest');
+            if (manifestLink) {
+                manifestLink.href = URL.createObjectURL(manifestBlob);
+            }
+
+            if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+                const swCode = `
+                    const CACHE_NAME = 'soy-milliy-v1';
+                    self.addEventListener('install', (e) => { self.skipWaiting(); });
+                    self.addEventListener('activate', (e) => { e.waitUntil(clients.claim()); });
+                    self.addEventListener('fetch', (e) => {
+                        if (e.request.method !== 'GET') return;
+                        e.respondWith(
+                            fetch(e.request).then((res) => {
+                                const copy = res.clone();
+                                caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => {});
+                                return res;
+                            }).catch(() => caches.match(e.request))
+                        );
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const nativeBox = document.getElementById('pwa-native-install-box');
+            if (nativeBox) nativeBox.classList.remove('hidden');
+        });
+
+        function triggerPwaInstall() {
+            document.getElementById('pwa-modal').classList.remove('hidden');
+        }
+
+        function closePwaModal() {
+            document.getElementById('pwa-modal').classList.add('hidden');
+        }
+
+        async function confirmNativeInstall() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            closePwaModal();
+            if (outcome === 'accepted') {
+                showToast(currentLang === 'uz' ? 'Ilova telefon ekraniga o‘rnatildi!' : 'Приложение установлено на экран!');
+            }
+        }
     </script>
 </body>
 </html>
